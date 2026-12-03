@@ -147,6 +147,8 @@ code { font-family: var(--mono); font-size: .85em; background: var(--stone-bg); 
 .covers a:first-child img { transform: rotateY(9deg); }
 .covers a:last-child img { transform: rotateY(-9deg); }
 .covers a:hover img { transform: none; }
+.tool-shot { display: block; max-width: 960px; margin: 0 auto 44px; }
+.tool-shot img { width: 100%; height: auto; border-radius: var(--r-lg); box-shadow: 0 30px 60px rgba(29,35,40,.18), 0 8px 18px rgba(29,35,40,.08); }
 
 /* Placement */
 .place-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }

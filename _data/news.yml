@@ -2,6 +2,17 @@
 # If the exact month is unknown, add when: "2026" (text shown instead of the date).
 # Optional: link, image (file in assets/img/).
 
+- date: 2026-12-03
+  title: Piezo Transducer Studio, an online calculator for piezoelectric transducers
+  text: >-
+    Our free browser app builds the lumped and distributed equivalent circuits of 16 classic piezoelectric
+    transducers, from thickness-mode plates to Tonpilz projectors, cantilevers and PMUT diaphragms, shows
+    every step of the derivation, and plots the response. We made it for our invited tutorial on
+    piezoelectric transducer modeling at the ASA meeting in Baltimore.
+  link: https://utacousticmems.github.io/piezo-studio/
+  image: piezo-studio.jpg
+  tag: Software
+
 - date: 2026-11-26
   title: Will Leskowitz wins the POMA Student Paper Competition
   text: >-
