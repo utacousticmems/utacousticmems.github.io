@@ -25,10 +25,7 @@ pi:
     - UT System Regents' Outstanding Teaching Award (2014)
     - Gordon T. Lepley IV Endowed Memorial Teaching Award (2016)
 
-postdocs:
-  - name: Wei Wang
-    focus: Photonic and acoustic MEMS
-    photo: "wei-wang.jpg"
+postdocs: []
 
 phd:
   - name: Will Leskowitz
@@ -55,6 +52,7 @@ undergrads: []
 # Shown grouped by degree: Ph.D., M.S., Postdoc, and everyone else under "Undergraduate
 # researchers and interns" (an REU intern's role is shown next to the name). year is not shown.
 alumni:
+  - { name: "Wei Wang", degree: "Postdoc", year: "2026", now: "" }
   - { name: "Zihuan Liu", degree: "Ph.D.", year: "", now: "Apple", link: "https://scholar.google.com/citations?user=Tz_bpBUAAAAJ" }
   - { name: "Yuqi Meng", degree: "Ph.D.", year: "", now: "Apple" }
   - { name: "Shivansh Madan", degree: "B.S.", year: "", now: "Ph.D. student, Georgia Tech" }
