@@ -7,8 +7,7 @@
   text: >-
     Our free browser app builds the lumped and distributed equivalent circuits of 16 classic piezoelectric
     transducers, from thickness-mode plates to Tonpilz projectors, cantilevers and PMUT diaphragms, shows
-    every step of the derivation, and plots the response. We made it for our invited tutorial on
-    piezoelectric transducer modeling at the ASA meeting in Baltimore.
+    every step of the derivation, and plots the response.
   link: /studio/
   image: piezo-studio.jpg
   tag: Software
