@@ -149,10 +149,8 @@ code { font-family: var(--mono); font-size: .85em; background: var(--stone-bg); 
 .covers a:hover img { transform: none; }
 .tool-shot { display: block; max-width: 960px; margin: 0 auto 44px; }
 .tool-shot img { width: 100%; height: auto; border-radius: var(--r-lg); box-shadow: 0 30px 60px rgba(29,35,40,.18), 0 8px 18px rgba(29,35,40,.08); }
-/* Piezo Studio page (/studio/): launch button with the credit under it */
+/* Piezo Studio page (/studio/) */
 .studio-launch { text-align: center; margin: 0 0 48px; }
-.studio-credit { margin: 16px 0 0; font-size: 15px; color: var(--ink-3); }
-.studio-credit span { color: var(--charcoal); font-weight: 600; }
 .studio-about { margin: 0 auto; }
 
 /* Placement */
