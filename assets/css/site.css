@@ -147,6 +147,11 @@ code { font-family: var(--mono); font-size: .85em; background: var(--stone-bg); 
 .covers a:first-child img { transform: rotateY(9deg); }
 .covers a:last-child img { transform: rotateY(-9deg); }
 .covers a:hover img { transform: none; }
+.tool-shot { display: block; max-width: 960px; margin: 0 auto 44px; }
+.tool-shot img { width: 100%; height: auto; border-radius: var(--r-lg); box-shadow: 0 30px 60px rgba(29,35,40,.18), 0 8px 18px rgba(29,35,40,.08); }
+/* Piezo Studio page (/studio/) */
+.studio-launch { text-align: center; margin: 0 0 48px; }
+.studio-about { margin: 0 auto; }
 
 /* Placement */
 .place-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -385,8 +390,11 @@ code { font-family: var(--mono); font-size: .85em; background: var(--stone-bg); 
 .footer-base a { color: #dfe4e7; }
 
 /* Responsive */
-@media (max-width: 1000px) {
+/* The top menu has nine items: tighter spacing below 1100px, and the menu button below 980px */
+@media (max-width: 1100px) {
   .site-nav a { padding: 0 8px; }
+}
+@media (max-width: 1000px) {
   .tile, .tile-3, .tile-4, .tile-5 { grid-column: span 3; }
   .tile-6 { grid-column: span 6; }
   .area { grid-template-columns: 1fr; gap: 28px; padding: 56px 0; }
@@ -403,9 +411,9 @@ code { font-family: var(--mono); font-size: .85em; background: var(--stone-bg); 
   .avatar-lg { width: 160px; height: 160px; font-size: 52px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 880px) {
+@media (max-width: 980px) {
   .nav-toggle { display: block; }
-  .site-nav { display: none; position: absolute; top: 56px; left: 0; right: 0; height: calc(100vh - 56px); flex-direction: column; align-items: stretch; gap: 0; background: rgba(255,255,255,.98); padding: 16px 32px; }
+  .site-nav { display: none; position: absolute; top: 56px; left: 0; right: 0; height: calc(100vh - 56px); flex-direction: column; align-items: stretch; gap: 0; background: rgba(255,255,255,.98); padding: 16px 32px; overflow-y: auto; }
   .site-nav.open { display: flex; }
   .site-nav a { font-size: 28px; font-weight: 700; line-height: 1.2; padding: 10px 0; color: var(--charcoal); letter-spacing: -0.03em; }
   .site-nav a.nav-cta { background: none; color: var(--orange); padding: 10px 0; margin: 0; border-radius: 0; font-weight: 700; }
