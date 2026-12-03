@@ -44,7 +44,7 @@
 - group: Acoustics tools
   links:
     - name: Piezo Transducer Studio
-      url: https://utacousticmems.github.io/piezo-studio/
+      url: https://utacousticmems.github.io/studio/
       note: Our browser app for piezoelectric transducer models and their response
     - name: Acoustics and vibration animations
       url: https://www.acs.psu.edu/drussell/demos.html

@@ -36,6 +36,7 @@ Open a file on GitHub, click the pencil icon, edit, *Commit changes*. The site r
 | Wiki sections | `_data/wiki_categories.yml` |
 | Useful links page (linked from the footer) | `_data/links.yml` |
 | Home / Join / Visit text | `index.html`, `join.html`, `visit.html` |
+| Piezo Studio page (top menu) | `studio.html`. The app it launches, `piezo-studio/`, is a compiled copy built from the group's private piezo-studio repository: rebuild it there instead of editing it here |
 | Images | `assets/img/`, people photos `assets/people/`, wiki images `assets/wiki/` |
 
 Full how-to with examples: the wiki page *Editing this site* (`_wiki/editing-this-site.md`).
