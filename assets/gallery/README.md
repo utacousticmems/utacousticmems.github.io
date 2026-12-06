@@ -41,6 +41,15 @@ In `_data/gallery.yml`, under the album, add a line per photo:
     2026-10-lake-travis-1.jpg: Kayaking on Lake Travis, October 2026
 ```
 
+## Tall photos (optional)
+
+Tiles are wider than they are tall, so a tall (portrait) photo loses its top and bottom in its tile; the photo viewer still shows all of it. If faces get cut off, choose the spot to keep in view in `_data/gallery.yml`, under the album. The second number moves the view down (the default is `50% 40%`):
+
+```yaml
+  focus:
+    phd-graduation-1.jpg: 50% 60%
+```
+
 ## Remove a photo
 
 Open the photo on GitHub, click the **…** menu at the top right, then **Delete file** and **Commit changes**.

@@ -87,6 +87,8 @@ Before you upload:
     2026-10-lake-travis-1.jpg: Kayaking on Lake Travis, October 2026
 ```
 
+**Tall photos:** tiles are wider than they are tall, so a tall photo loses its top and bottom in its tile (the photo viewer still shows all of it). To keep faces in view, add `focus:` under the album in `_data/gallery.yml` with a line like `phd-graduation-1.jpg: 50% 60%`; a bigger second number shows lower down.
+
 ## Write a wiki page
 1. Copy `_templates/wiki-page.md` into `_wiki/` and rename it, e.g. `_wiki/ldv-setup.md` (lowercase, hyphens). That name becomes the URL: `/wiki/ldv-setup/`.
 2. Fill in the header: `title`, `category` (must match one in `_data/wiki_categories.yml`), `order`, `description` (one sentence; it shows under the title and in Google results), `authors`, `updated`.

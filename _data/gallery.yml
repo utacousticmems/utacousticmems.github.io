@@ -12,6 +12,10 @@
 #           (wrap the caption in double quotes if it contains a colon)
 # cover:    optional, file name of the photo to show first and large
 #           (without it, the newest file name comes first)
+# focus:    optional, one line per photo: file name, colon, the spot to keep
+#           in view when the tile trims the photo, "across% down%". Tiles are
+#           wider than tall, so tall photos lose their top and bottom; the
+#           default is 50% 40%, and a bigger second number shows lower down.
 # sections: optional, headings for subfolders. Photos in a subfolder of the
 #           album folder (for example one subfolder per conference) are shown
 #           as their own group under a heading, newest folder name first.
@@ -55,10 +59,14 @@
   title: Defenses and graduations
   text: Dissertation defenses, hooding and send-offs.
   # No dates in this album: not in captions, not in file names, and none
-  # left in the photos' hidden metadata.
+  # left in the photos' hidden metadata. More graduation photos are named
+  # phd-graduation-N.jpg so they sort ahead of the defense photos.
   cover: graduation.jpg
   captions:
     graduation.jpg: Graduation
+    phd-graduation-1.jpg: Graduation
     phd-defense-3.jpg: PhD defense
     phd-defense-2.jpg: PhD defense
     phd-defense-1.jpg: PhD defense
+  focus:
+    phd-graduation-1.jpg: 50% 60%

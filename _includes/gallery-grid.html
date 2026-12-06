@@ -1,7 +1,7 @@
 {%- comment -%}
   A grid of photo tiles, used by gallery-album.html. The first photo is shown large when there are 3 or more.
   Parameters: items (static files), group (optional heading of the group; the photo viewer shows it after the caption).
-  Reads album_title and album_captions, set by gallery-album.html.
+  Reads album_title, album_captions and album_focus, set by gallery-album.html.
   Tiles load small copies (640 and 1280 px wide) from assets/gallery-thumbs/ when they exist, so the page
   loads fast on phones; the photo viewer always opens the full photo. Make the copies with
   .github/scripts/make_gallery_thumbs.py. A photo without copies still shows, using the full photo.
@@ -10,6 +10,7 @@
   <div class="photo-grid{% if k >= 3 %} has-lead{% endif %}">
     {%- for f in include.items -%}
     {%- assign cap = album_captions[f.name] -%}
+    {%- assign focus = album_focus[f.name] -%}
     {%- assign full = cap -%}
     {%- if include.group -%}
       {%- if cap -%}{%- assign full = cap | append: " · " | append: include.group -%}{%- else -%}{%- assign full = include.group -%}{%- endif -%}
@@ -26,7 +27,7 @@
       {%- assign tile_sizes = "(max-width: 734px) 50vw, (max-width: 1200px) 33vw, 380px" -%}
     {%- endif %}
     <a class="photo" href="{{ src }}"{% if full %} data-caption="{{ full | escape }}"{% endif %}>
-      <img src="{% if has_small > 0 %}{{ t_small | relative_url | uri_escape }}{% else %}{{ src }}{% endif %}"{% if has_small > 0 and has_large > 0 %} srcset="{{ t_small | relative_url | uri_escape }} 640w, {{ t_large | relative_url | uri_escape }} 1280w" sizes="{{ tile_sizes }}"{% endif %} alt="{% if full %}{{ full | escape }}{% else %}{{ album_title | escape }}, photo {{ forloop.index }}{% endif %}" loading="lazy" decoding="async">
+      <img src="{% if has_small > 0 %}{{ t_small | relative_url | uri_escape }}{% else %}{{ src }}{% endif %}"{% if has_small > 0 and has_large > 0 %} srcset="{{ t_small | relative_url | uri_escape }} 640w, {{ t_large | relative_url | uri_escape }} 1280w" sizes="{{ tile_sizes }}"{% endif %} alt="{% if full %}{{ full | escape }}{% else %}{{ album_title | escape }}, photo {{ forloop.index }}{% endif %}"{% if focus %} style="object-position: {{ focus | escape }}"{% endif %} loading="lazy" decoding="async">
       {%- if cap %}<span class="photo-cap" aria-hidden="true">{{ cap | escape }}</span>{% endif -%}
     </a>
     {%- endfor %}
