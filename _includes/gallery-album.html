@@ -1,7 +1,8 @@
 {%- comment -%}
   One album on the Gallery page.
   Parameters: id, title, text (optional), items (static files), captions (optional map: file name -> caption),
-  sections (optional map: subfolder name -> heading).
+  sections (optional map: subfolder name -> heading), focus (optional map: file name -> spot to keep in view
+  when the tile crops the photo, as a CSS object-position such as "50% 60%").
   Photos in a subfolder of the album folder (for example conferences/2025-05-asa-new-orleans/) are shown
   as their own group under a heading, newest folder name first. Photos directly in the album folder come first.
 {%- endcomment -%}
@@ -9,6 +10,7 @@
 {%- assign album_title = include.title -%}
 {%- assign album_captions = include.captions -%}
 {%- assign album_sections = include.sections -%}
+{%- assign album_focus = include.focus -%}
 {%- comment %} Path is /assets/gallery/<album>/<subfolder or file name>: part 4 is a file name (has a dot) or a subfolder {% endcomment -%}
 {%- assign parts = include.items | group_by_exp: "f", "f.path | split: '/' | slice: 4 | first" -%}
 {%- assign album_loose = "" | split: "" -%}
