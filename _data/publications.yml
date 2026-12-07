@@ -62,6 +62,13 @@
   url: https://arxiv.org/abs/2608.02203
 - year: 2026
   type: journal
+  authors: E. Vatankhah, Y. Meng, W. Leskowitz, Z. Liu, N. A. Hall
+  title: "A magnetostrictive approach to underwater acceleration sensing: Modeling and experimental characterization"
+  venue: The Journal of the Acoustical Society of America
+  details: 160(6), 4497–4511
+  doi: 10.1121/10.0047612
+- year: 2026
+  type: journal
   authors: Z. Liu, V. Chulukhadze, Y.-C. Wang, Z. Yao, L. Matto, T.-H. Hsu, N. Ravi, X. Niu, M. E. Liao, M. S. Goorsky, R. Lu, N. A. Hall
   title: High-temperature characterization of bimorph X-cut lithium niobate piezoelectric micromachined ultrasonic transducers up to 1000 °C
   venue: APL Electronic Devices
