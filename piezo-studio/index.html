@@ -132,10 +132,12 @@
           </select>
         </label>
         <label class="check" title="Resonances of the selected model with the electrodes shorted (f_sc, series: the zero of its electrical impedance) and open (f_oc, parallel: its pole), found without losses and without water, air or backing loads. The note under the plot says which one the plotted quantity peaks or dips at."><input type="checkbox" id="markers" checked><span>Mark f<sub>sc</sub> and f<sub>oc</sub></span></label>
+        <label class="check" id="unwrap-row" title="Join the phase across the ±180° cut, so that it falls by 180° through each lightly damped resonance and its slope gives the group delay."><input type="checkbox" id="unwrap"><span>Unwrap phase</span></label>
         <button id="csv" class="btn ghost" title="Download the plotted curves as CSV">Download CSV</button>
       </div>
       <div id="plot" class="plot"></div>
       <p id="mnote" class="mnote" hidden></p>
+      <p id="unote" class="mnote" hidden></p>
       <div id="keynums" class="keynums"></div>
       <div id="notes" class="notes"></div>
     </section>

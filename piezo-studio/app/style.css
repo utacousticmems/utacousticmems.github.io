@@ -176,6 +176,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px;
 .plotbar label { min-width: 170px; }
 .plotbar label:first-child { min-width: 280px; flex: 1; max-width: 420px; }
 .plotbar label.check { min-width: 0; margin: 0 0 7px; }
+.plotbar label.check.off { color: var(--ink-3); }
 .btn { font: inherit; font-weight: 550; border-radius: 8px; padding: 7px 12px; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
 .btn.ghost { background: transparent; color: var(--accent); }
 .btn:hover { filter: brightness(1.05); }
