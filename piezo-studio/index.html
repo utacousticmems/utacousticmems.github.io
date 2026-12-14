@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- The page may load scripts, styles, fonts and data from its own folder only, and runs no script written
+     into the page itself. 'unsafe-eval' and 'wasm-unsafe-eval' are what the Python runtime (Pyodide) needs to
+     start in its worker; child-src repeats worker-src for browsers that do not know it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self'; child-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Piezo Transducer Studio</title>
 <meta name="author" content="Ehsan Vatankhah, Ph.D.">
@@ -170,6 +174,7 @@
 <script src="lib/katex/katex.min.js"></script>
 <script src="lib/plotly/plotly.min.js"></script>
 <script src="app/sketches.js"></script>
+<script src="app/link.js"></script>
 <script src="app/app.js"></script>
 </body>
 </html>
