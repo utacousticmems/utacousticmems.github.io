@@ -3,7 +3,9 @@
 
 What it does
   1. Asks OpenAlex (a free index of scholarly papers that picks up every new
-     DOI) for recent papers by the people in settings.yml, using their ORCID iDs.
+     DOI) for recent papers by the people in settings.yml, using their ORCID iDs,
+     and arXiv for recent preprints under their names, because OpenAlex can take
+     months to list an arXiv preprint, or never list it at all.
   2. Skips papers that are already on the Publications page, were suggested
      before, or are listed under `skip:` in settings.yml.
   3. Writes the rest in the same format as _data/publications.yml (details come
@@ -30,6 +32,7 @@ import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -52,6 +55,11 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "")
 USER_AGENT = "publications-bot/1.0" + (f" (+https://github.com/{REPO})" if REPO else "")
 
 ARXIV_RE = re.compile(r"(?:arxiv\.org/abs/|10\.48550/arxiv\.|arxiv:\s*)(\d{4}\.\d{4,5})", re.I)
+ARXIV_API = "https://export.arxiv.org/api/query"
+ATOM = {"a": "http://www.w3.org/2005/Atom"}
+LATEX_WORDS = {r"\mu": "μ", r"\alpha": "α", r"\beta": "β", r"\gamma": "γ", r"\delta": "δ",
+               r"\lambda": "λ", r"\omega": "ω", r"\Omega": "Ω", r"\pi": "π", r"\times": "×",
+               r"\pm": "±", r"\approx": "≈", r"\sim": "~", r"\%": "%", r"\&": "&"}
 YEAR_HEADER_RE = re.compile(r"^# -+ (\d{4}) -+\s*$")
 SECTION_RE = re.compile(r"^# -{4,}")  # any section header in publications.yml
 TYPE_ORDER = ["preprint", "journal", "conference", "abstract", "patent", "other"]  # order within a year
@@ -160,6 +168,13 @@ def fold(s: str) -> str:
 
 def norm_title(t) -> str:
     return re.sub(r"[^a-z0-9]+", "", fold(clean_text(t)))
+
+
+def similar_titles(a: str, b: str) -> bool:
+    """True when two titles from norm_title() name the same paper."""
+    if not a or not b:
+        return False
+    return a == b or (abs(len(a) - len(b)) <= 12 and SequenceMatcher(None, a, b).ratio() >= 0.92)
 
 
 def norm_doi(d) -> str:
@@ -306,9 +321,7 @@ class Page:
         nt = norm_title(title)
         same, other = [], []
         for t, e in self.titles:
-            if not t or not nt:
-                continue
-            if t == nt or (abs(len(t) - len(nt)) <= 12 and SequenceMatcher(None, t, nt).ratio() >= 0.92):
+            if similar_titles(t, nt):
                 (same if e.get("type") == typ else other).append(e)
         if same:
             return "same", same[0]
@@ -410,6 +423,60 @@ def find_works(person: dict, start: str) -> list[tuple[dict, str]]:
                 break
             time.sleep(0.3)
     return list(found.values())
+
+
+def arxiv_title(text: str) -> str:
+    """arXiv titles can hold a little LaTeX ($\\mathrm{LiNbO_3}$, 1000$^\\circ$C): write it as plain text."""
+    s = str(text or "")
+    s = re.sub(r"\^\s*\{?\s*\\circ\s*\}?", "°", s)
+    s = re.sub(r"\\(?:mathrm|text|textrm|mathit|textit|mathbf|textbf|emph|mbox)\s*\{([^{}]*)\}", r"\1", s)
+    s = re.sub(r"_\{?([0-9+\-=()]+)\}?", lambda m: m.group(1).translate(SUB), s)
+    s = re.sub(r"\^\{?([0-9+\-=()]+)\}?", lambda m: m.group(1).translate(SUP), s)
+    for latex, plain in LATEX_WORDS.items():
+        s = s.replace(latex, plain)
+    return clean_text(s.replace("$", "").replace("{", "").replace("}", ""))
+
+
+def find_arxiv_works(person: dict, start: str) -> list[dict]:
+    """Preprints posted to arXiv on or after `start` under the person's name, shaped like
+    OpenAlex works so the rest of the program treats them the same way."""
+    given, family = split_name(person.get("name", ""))
+    names = [f"{given} {family}".strip(), f"{given.split()[0] if given else ''} {family}".strip()]
+    works: dict[str, dict] = {}
+    for name in dict.fromkeys(n for n in names if n):  # "Neal A. Hall", then "Neal Hall"
+        query = urllib.parse.urlencode({"search_query": f'au:"{name}"', "sortBy": "submittedDate",
+                                        "sortOrder": "descending", "max_results": 100})
+        req = urllib.request.Request(f"{ARXIV_API}?{query}", headers={"User-Agent": USER_AGENT})
+        delay = 3.0
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    root = ET.fromstring(resp.read())
+                break
+            except (urllib.error.URLError, TimeoutError, ConnectionError, ET.ParseError) as err:
+                if attempt == 3:
+                    raise RuntimeError(f"no answer from arXiv: {err}") from err
+                time.sleep(delay)
+                delay *= 2
+        for entry in root.findall("a:entry", ATOM):
+            number = arxiv_id(entry.findtext("a:id", "", ATOM))
+            posted = (entry.findtext("a:published", "", ATOM) or "")[:10]
+            if not number or not posted or posted < start:
+                continue
+            authors = [clean_text(a.findtext("a:name", "", ATOM)) for a in entry.findall("a:author", ATOM)]
+            works[number] = {
+                "id": f"arxiv:{number}",
+                "doi": f"https://doi.org/10.48550/arXiv.{number}",
+                "display_name": arxiv_title(entry.findtext("a:title", "", ATOM)),
+                "publication_year": int(posted[:4]),
+                "publication_date": posted,
+                "type": "preprint",
+                "primary_location": {"source": {"display_name": "arXiv"}},
+                "authorships": [{"raw_author_name": a, "author": {"display_name": a}} for a in authors if a],
+                "biblio": {},
+            }
+        time.sleep(3.1)  # arXiv asks for no more than one request every 3 seconds
+    return list(works.values())
 
 
 def person_key(person: dict) -> str:
@@ -695,6 +762,16 @@ def main() -> int:
         pname = person.get("name", "?")
         works = find_works(person, start)
         log(f"OpenAlex: {len(works)} works for {pname} since {start}.")
+        try:
+            preprints = find_arxiv_works(person, start)
+        except Exception as err:  # arXiv down: this run relies on OpenAlex alone
+            log(f"arXiv could not be reached, so only OpenAlex was checked this time ({err}).")
+        else:
+            in_openalex = {key_of(w.get("doi")) for w, _ in works if w.get("doi")}
+            only_arxiv = [w for w in preprints if key_of(w["doi"]) not in in_openalex]
+            log(f"arXiv: {len(preprints)} preprints under {pname}'s name since {start}, "
+                f"{len(only_arxiv)} of them not in OpenAlex.")
+            works += [(w, "arxiv") for w in only_arxiv]
         for work, how in sorted(works, key=lambda x: x[0].get("publication_date") or "", reverse=True):
             title0 = clean_text(work.get("display_name"))
             doi = norm_doi(work.get("doi"))
@@ -728,9 +805,16 @@ def main() -> int:
             names, keys = authors_of(work, cr, person)
             me = person_key(person)
             coauthors = [n for n, kk in zip(names, keys) if kk != me and kk in page.author_keys]
-            if how == "extra" and not coauthors:
+            if how in ("extra", "arxiv") and not coauthors:
                 skipped.append(f"{label}: no co-authors from the page, so probably another person named {pname}")
                 continue
+            if how == "arxiv":  # leave out the arXiv copy of a journal or conference paper
+                twin = other if status == "version" else next(
+                    (e for e in items if similar_titles(norm_title(e["title"]), norm_title(title))), None)
+                if twin is not None and twin.get("type") in ("journal", "conference"):
+                    skipped.append(f"{label}: the arXiv copy of “{twin.get('title')}”, "
+                                   f"which is {'already on the page' if twin is other else 'in this list'}")
+                    continue
             notes = []
             if how == "orcid" and not coauthors:
                 notes.append(f"None of the other authors appear on the page yet. Please check that this is {pname}'s paper.")
@@ -739,6 +823,8 @@ def main() -> int:
                              f"“{other.get('title')}”. If this is the newer version, you may want to remove the old entry.")
             if how == "orcid":
                 reason = f"listed under {pname}'s ORCID iD in OpenAlex"
+            elif how == "arxiv":
+                reason = f"posted to arXiv under {pname}'s name, with co-authors already on the page ({', '.join(coauthors[:3])})"
             else:
                 reason = f"{pname}'s name, with co-authors already on the page ({', '.join(coauthors[:3])})"
             a = arxiv_id(doi)

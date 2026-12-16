@@ -4,13 +4,15 @@ category: Getting started
 order: 3
 description: How new papers reach the Publications page by themselves, and how to review them.
 authors: [UT Acoustic MEMS Group]
-updated: Nov 2026
+updated: Dec 2026
 ---
 
 Nobody has to watch for new papers. Every Monday morning a small program in this site's GitHub repository looks for new papers by Prof. Hall and suggests them as a **pull request**. A person checks the list and clicks **Merge**. Nothing goes live before that.
 
 ## How it finds papers
 It asks [OpenAlex](https://openalex.org), a free index that picks up every new DOI from publishers, plus arXiv and Research Square preprints. It finds Prof. Hall's papers through his [ORCID iD](https://orcid.org/0000-0001-5237-8927), so papers by other people named Neal Hall are left out. Prof. Hall is an author on every group paper, so he is the only person it needs to track.
+
+OpenAlex can take months to list an arXiv preprint, and sometimes never does, so the program also searches [arXiv](https://arxiv.org) itself for preprints under Prof. Hall's name. arXiv doesn't use ORCID iDs, so a preprint found only there is suggested only when at least one co-author already appears on the Publications page. The arXiv copy of a journal or conference paper that is already on the page is left out.
 
 For each new paper it:
 
