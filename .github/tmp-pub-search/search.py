@@ -176,6 +176,9 @@ ARXIV_QUERIES = [
     "au:Hall_N AND au:Liu_Z", "au:Hall_N AND au:Lu_R", "au:Hall_N AND au:Meng_Y",
     "au:Hall_N AND au:Niu_X", "au:Hall_N AND au:Wang_Y", "au:Hall_N AND au:Hsu_T",
     "au:Vatankhah", "au:Leskowitz", "au:Chulukhadze", 'au:"Zihuan Liu"',
+    'au:"Ruochen Lu"', 'au:"Yuqi Meng"', 'au:"Xiaoyu Niu"', 'au:"Tzu-Hsuan Hsu"',
+    "au:Hall AND au:Lu", "au:Hall AND au:Liu", "au:Hall AND au:Meng", "au:Hall AND au:Niu",
+    "au:Hall AND au:Wang", "au:Hall AND au:Hsu", "au:Hall AND au:Hu",
 ]
 ns = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
 for q in ARXIV_QUERIES:
@@ -275,14 +278,50 @@ def cr_add(it):
 cr_queries = [{"filter": f"orcid:{ORCID},from-created-date:{SINCE}"}]
 for nm in ["Neal A. Hall", "Neal Hall", "Vatankhah", "Leskowitz", "Chulukhadze", "Zihuan Liu", "Yuqi Meng", "Xiaoyu Niu"]:
     cr_queries.append({"query.author": nm, "filter": f"from-created-date:{SINCE}"})
+def cr_created(it):
+    return ((it.get("created") or {}).get("date-time") or "")[:10]
+
+
 for q in cr_queries:
     params = dict(q, rows=300, sort="created", order="desc")
     d = getj("https://api.crossref.org/works?" + urllib.parse.urlencode(params, safe=":,"))
-    items = ((d or {}).get("message") or {}).get("items") or []
+    msg = (d or {}).get("message") or {}
+    items = msg.get("items") or []
     for it in items:
         cr_add(it)
-    print(f"  {q}: {len(items)} items")
+    oldest = min((cr_created(i) for i in items if cr_created(i)), default="")
+    print(f"  {q}: {len(items)} of {msg.get('total-results')} items (newest-first window reaches back to {oldest})")
     time.sleep(1)
+
+print("  -- relevance-ranked pairs (Hall + a group member), created since 2026-06-01:")
+for nm in ["Neal Hall Zihuan Liu", "Neal Hall Yuqi Meng", "Neal Hall Xiaoyu Niu", "Neal Hall Ruochen Lu",
+           "Neal Hall Ehsan Vatankhah", "Neal Hall William Leskowitz", "Neal Hall Tzu-Hsuan Hsu",
+           "Neal Hall Wenhan Wang", "Neal Hall Qi Hu", "Neal Hall Yen-Cheng Wang"]:
+    params = {"query.author": nm, "filter": "from-created-date:2026-06-01", "rows": 40}
+    d = getj("https://api.crossref.org/works?" + urllib.parse.urlencode(params, safe=":,"))
+    items = ((d or {}).get("message") or {}).get("items") or []
+    before = len(found)
+    for it in items:
+        cr_add(it)
+    print(f"  {nm}: top {len(items)} checked, {len(found) - before} new group items")
+    time.sleep(1)
+
+print("  -- all preprint-server records (posted-content) with a Hall author, created since 2026-06-01:")
+cursor, n = "*", 0
+for _ in range(20):
+    params = {"query.author": "Hall", "filter": "type:posted-content,from-created-date:2026-06-01",
+              "rows": 1000, "cursor": cursor}
+    d = getj("https://api.crossref.org/works?" + urllib.parse.urlencode(params, safe=":,*"))
+    msg = (d or {}).get("message") or {}
+    items = msg.get("items") or []
+    for it in items:
+        cr_add(it)
+    n += len(items)
+    cursor = msg.get("next-cursor")
+    if not items or not cursor:
+        break
+    time.sleep(1)
+print(f"  posted-content sweep: {n} records checked (total {msg.get('total-results')})")
 
 # ---------------------------------------------------------------- DataCite (arXiv DOIs, Zenodo, ...)
 print("\n== DataCite")
