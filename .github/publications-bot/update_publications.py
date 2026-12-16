@@ -769,8 +769,8 @@ def main() -> int:
         else:
             in_openalex = {key_of(w.get("doi")) for w, _ in works if w.get("doi")}
             only_arxiv = [w for w in preprints if key_of(w["doi"]) not in in_openalex]
-            log(f"arXiv: {len(preprints)} preprints under {pname}'s name since {start}, "
-                f"{len(only_arxiv)} of them not in OpenAlex.")
+            log(f"arXiv: {len(preprints)} preprint{'s' if len(preprints) != 1 else ''} under {pname}'s name "
+                f"since {start}, {len(only_arxiv)} of them not in OpenAlex.")
             works += [(w, "arxiv") for w in only_arxiv]
         for work, how in sorted(works, key=lambda x: x[0].get("publication_date") or "", reverse=True):
             title0 = clean_text(work.get("display_name"))
