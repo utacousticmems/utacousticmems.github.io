@@ -43,6 +43,7 @@
       <select id="element" aria-label="Configuration"></select>
       <div id="sketch" class="sketch" aria-label="Sketch of the configuration"></div>
       <p class="hint" id="element-hint"></p>
+      <div id="presets" class="presets" hidden></div>
     </section>
 
     <section class="card">
@@ -164,6 +165,10 @@
         <p class="lead">Each material is stored as one constant set (s<sup>E</sup>, d, &epsilon;<sup>T</sup>) with axis 3 along the poling direction (or the electrode normal of a crystal cut). Everything else is derived. The status says where the numbers come from: <span class="badge ok">checked</span> means typed from the original paper, book or maker's data (cited in the material's details) and cross-checked against the derived constants that source prints; <span class="badge lit">literature</span> means taken from a secondary compilation and not yet confirmed against the original; <span class="badge approx">approximate</span> is a simplified generic set, good for trends. Even a checked set describes the samples its source measured. Ceramics of one type differ from maker to maker by up to about 20 % in permittivity and d, and single crystals and films can differ by more, so use your supplier's data for a design.</p>
         <div class="tablewrap"><table id="mat-table" class="data"></table></div>
         <div id="mat-detail"></div>
+        <h3>Magnetostrictive materials</h3>
+        <p class="lead">For the rod of the hybrid Tonpilz. Each set is the 3-3 piezomagnetic law at one operating point, a compressive prestress and a bias field: &rho;, Y<sup>H</sup>, d<sub>33</sub> and &mu;<sup>T</sup> are stored, and k<sub>33</sub>, Y<sup>B</sup> and &mu;<sup>S</sup> follow from them. These constants change strongly with prestress, bias field and drive level, which is why one alloy appears at several operating points. Q and tan&delta;<sub>&mu;</sub> are the losses the model uses when the form leaves them at 0.</p>
+        <div class="tablewrap"><table id="mag-table" class="data"></table></div>
+        <div id="mag-detail"></div>
       </div>
     </section>
 
