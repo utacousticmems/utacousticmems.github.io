@@ -186,8 +186,13 @@ input[type="number"][aria-invalid="true"] { border-color: var(--warn-ink); }
 .plotbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
 .plotbar label { min-width: 170px; }
 .plotbar label:first-child { min-width: 280px; flex: 1; max-width: 420px; }
-.plotbar label.check { min-width: 0; margin: 0 0 7px; }
-.plotbar label.check.off { color: var(--ink-3); }
+.plotopts { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.plotopts label.check { min-width: 0; margin: 0; }
+.plotopts label.check.off, .axsw.off { color: var(--ink-3); }
+.axsw { display: flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap; }
+.axsw .seg { padding: 2px; }
+.axsw .seg button { padding: 3px 10px; font-size: 12.5px; }
+.axsw.off .seg button { color: var(--ink-3); cursor: default; }
 .btn { font: inherit; font-weight: 550; border-radius: 8px; padding: 7px 12px; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
 .btn.ghost { background: transparent; color: var(--accent); }
 .btn:hover { filter: brightness(1.05); }
@@ -267,6 +272,7 @@ table.data tbody tr { cursor: default; }
   .plot { min-height: 430px; }
   .netgrid { grid-template-columns: 1fr; }
   .plotbar label, .plotbar label:first-child { min-width: 0; flex: 1 1 100%; max-width: none; }
-  .plotbar .btn { margin-left: 0; }
+  .plotbar .plotopts label.check { flex: 0 1 auto; }
+  .plotbar .btn { margin-left: 0; order: 1; }
   .doc { padding: 14px 14px 18px; }
 }

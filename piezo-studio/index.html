@@ -117,10 +117,7 @@
       <div class="grid2">
         <label>From (kHz)<input type="number" id="fmin" step="any"></label>
         <label>To (kHz)<input type="number" id="fmax" step="any"></label>
-        <label>Points<input type="number" id="npts" value="500" min="50" max="4000" step="50"></label>
-        <label>Axis
-          <select id="fscale"><option value="log">Log</option><option value="linear">Linear</option></select>
-        </label>
+        <label title="The sweep spaces its points evenly on the x axis of the plot, whether that is logarithmic or linear, and adds some around each resonance.">Points<input type="number" id="npts" value="500" min="50" max="4000" step="50"></label>
       </div>
     </section>
   </aside>
@@ -139,14 +136,23 @@
             <option value="reim">Real and imaginary</option>
           </select>
         </label>
-        <label class="check" title="Resonances of the selected model with the electrodes shorted (f_sc, series: the zero of its electrical impedance) and open (f_oc, parallel: its pole), found without losses and without water, air or backing loads. The note under the plot says which one the plotted quantity peaks or dips at."><input type="checkbox" id="markers" checked><span>Mark f<sub>sc</sub> and f<sub>oc</sub></span></label>
-        <label class="check" id="unwrap-row" title="Join the phase across the ±180° cut, so that it falls by 180° through each lightly damped resonance and its slope gives the group delay."><input type="checkbox" id="unwrap"><span>Unwrap phase</span></label>
         <button id="csv" class="btn ghost" title="Download the plotted curves as CSV">Download CSV</button>
+        <div class="plotopts">
+          <div class="axsw" id="xaxis-row" role="group" aria-label="Scale of the x axis"><span>x axis</span>
+            <span class="seg"><button type="button" data-xscale="log" aria-pressed="true">Log</button><button type="button" data-xscale="linear" aria-pressed="false">Linear</button></span>
+          </div>
+          <div class="axsw" id="yaxis-row" role="group" aria-label="Scale of the y axis"><span>y axis</span>
+            <span class="seg"><button type="button" data-yscale="log" aria-pressed="true">Log</button><button type="button" data-yscale="linear" aria-pressed="false">Linear</button></span>
+          </div>
+          <label class="check" title="Resonances of the selected model with the electrodes shorted (f_sc, series: the zero of its electrical impedance) and open (f_oc, parallel: its pole), found without losses and without water, air or backing loads. The note under the plot says which one the plotted quantity peaks or dips at."><input type="checkbox" id="markers" checked><span>Mark f<sub>sc</sub> and f<sub>oc</sub></span></label>
+          <label class="check" id="unwrap-row" title="Join the phase across the ±180° cut, so that it falls by 180° through each lightly damped resonance and its slope gives the group delay."><input type="checkbox" id="unwrap"><span>Unwrap phase</span></label>
+        </div>
       </div>
       <div id="plot" class="plot"></div>
       <p id="mnote" class="mnote" hidden></p>
       <p id="unote" class="mnote" hidden></p>
       <p id="znote" class="mnote" hidden></p>
+      <p id="anote" class="mnote" hidden></p>
       <div id="keynums" class="keynums"></div>
       <div id="notes" class="notes"></div>
     </section>
