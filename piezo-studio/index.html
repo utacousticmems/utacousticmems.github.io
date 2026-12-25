@@ -26,6 +26,7 @@
   </div>
   <nav class="tabs" role="tablist" aria-label="Views">
     <button role="tab" data-tab="response" aria-selected="true">Response</button>
+    <button role="tab" data-tab="animation" aria-selected="false">Animation</button>
     <button role="tab" data-tab="derivation" aria-selected="false">Derivation</button>
     <button role="tab" data-tab="networks" aria-selected="false">Networks</button>
     <button role="tab" data-tab="materials" aria-selected="false">Materials</button>
@@ -157,6 +158,10 @@
       <div id="notes" class="notes"></div>
     </section>
 
+    <section id="tab-animation" class="tab" role="tabpanel" hidden>
+      <div id="animation"></div>
+    </section>
+
     <section id="tab-derivation" class="tab" role="tabpanel" hidden>
       <div class="doc" id="derivation"></div>
     </section>
@@ -189,6 +194,8 @@
 <script src="lib/plotly/plotly.min.js"></script>
 <script src="app/sketches.js"></script>
 <script src="app/link.js"></script>
+<script src="app/motion.js"></script>
+<script src="app/animation.js"></script>
 <script src="app/app.js"></script>
 </body>
 </html>
