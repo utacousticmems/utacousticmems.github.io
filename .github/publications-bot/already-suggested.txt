@@ -7,3 +7,4 @@ arxiv:2611.13300  # 2026-11-09 Thickness-field-excited bimorph piezoelectric mic
 arxiv:2611.08759  # 2026-11-05 13,000-fold frequency down conversion from 280 MHz to 21 kHz using mec
 10.1121/2.0002395  # 2026-01-01 Automated electrode layout discovery for piezoelectric microphone opti
 10.1121/10.0047612  # 2026-12-01 A magnetostrictive approach to underwater acceleration sensing: Modeli
+10.1109/jmems.2026.3763634  # 2026-01-01 High-velocity whip-mode microresonator in LTOI unimorph: measurement m
