@@ -50,12 +50,6 @@
   url: https://arxiv.org/abs/2609.24073
 - year: 2026
   type: preprint
-  authors: T.-H. Hsu, Z. Liu, H. Gupta, Z. Yao, W. Wang, V. Chulukhadze, J. Kramer, N. A. Hall, R. Lu
-  title: "High-velocity whip-mode microresonator in LTOI unimorph: measurement methodology and large-signal characterization"
-  venue: arXiv
-  url: https://arxiv.org/abs/2609.19468
-- year: 2026
-  type: preprint
   authors: X. Niu, Z. Liu, E. Vatankhah, Y. Meng, N. A. Hall
   title: "MEMS microphones as ultrasonic transducers: nonlinear electrostatic actuation and a parametric array prototype"
   venue: arXiv

@@ -8,3 +8,4 @@ arxiv:2611.08759  # 2026-11-05 13,000-fold frequency down conversion from 280 MH
 10.1121/2.0002395  # 2026-01-01 Automated electrode layout discovery for piezoelectric microphone opti
 10.1121/10.0047612  # 2026-12-01 A magnetostrictive approach to underwater acceleration sensing: Modeli
 10.1109/jmems.2026.3763634  # 2026-01-01 High-velocity whip-mode microresonator in LTOI unimorph: measurement m
+arxiv:2609.19468  # replaced by its journal version, 10.1109/jmems.2026.3763634 (Ehsan, 2026-12-28)
